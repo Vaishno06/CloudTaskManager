@@ -18,7 +18,6 @@ public class Task {
     public void set_id(String _id) {
         this._id = _id;
     }
-
     public String get_rev() {
         return _rev;
     }

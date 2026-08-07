@@ -26,4 +26,8 @@ public class TaskController {
     public List<Task> getAllTasks() throws IOException {
         return taskService.getAllTasks();
     }
+    @DeleteMapping("/{id}")
+    public void deleteTask(@PathVariable String id) throws IOException {
+        taskService.deleteTask(id);
+    }
 }

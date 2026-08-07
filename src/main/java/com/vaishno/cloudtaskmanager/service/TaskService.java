@@ -28,4 +28,8 @@ public class TaskService {
                 .getResponse()
                 .getDocsAs(Task.class);
     }
+    public void deleteTask(String id) throws IOException {
+        Task task = database.find(Task.class, id);
+        database.remove(task);
+    }
 }
