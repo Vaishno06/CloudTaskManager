@@ -30,4 +30,13 @@ public class TaskController {
     public void deleteTask(@PathVariable String id) throws IOException {
         taskService.deleteTask(id);
     }
+    @PutMapping("/{id}")
+    public Task updateTask(@PathVariable String id) throws IOException {
+        return taskService.updateTask(id);
+    }
+    @PutMapping("/edit/{id}")
+    public Task editTask(@PathVariable String id,
+                         @RequestBody Task task) throws IOException {
+        return taskService.editTask(id, task);
+    }
 }

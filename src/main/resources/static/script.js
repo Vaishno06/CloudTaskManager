@@ -31,10 +31,24 @@ async function loadTasks() {
             <p>${task.completed ? "✅ Completed" : "🟡 Pending"}</p>
 
             <div class="actions">
+
+                <button class="completeBtn"
+                        onclick="completeTask('${task._id}')">
+                    ✔ Complete
+                </button>
+
+                <button class="editBtn"
+                        onclick="editTask('${task._id}',
+                                          '${task.title}',
+                                          '${task.description}')">
+                    ✏ Edit
+                </button>
+
                 <button class="deleteBtn"
                         onclick="deleteTask('${task._id}')">
-                    Delete
+                    🗑 Delete
                 </button>
+
             </div>
 
         </div>
@@ -87,6 +101,41 @@ async function deleteTask(id) {
 
     await fetch("/tasks/" + id, {
         method: "DELETE"
+    });
+
+    loadTasks();
+}
+async function completeTask(id) {
+
+    await fetch("/tasks/" + id, {
+        method: "PUT"
+    });
+
+    loadTasks();
+}
+async function editTask(id, oldTitle, oldDescription) {
+
+    const title = prompt("Edit Title", oldTitle);
+
+    if (title === null) return;
+
+    const description = prompt("Edit Description", oldDescription);
+
+    if (description === null) return;
+
+    await fetch("/tasks/edit/" + id, {
+
+        method: "PUT",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            title: title,
+            description: description
+        })
+
     });
 
     loadTasks();
