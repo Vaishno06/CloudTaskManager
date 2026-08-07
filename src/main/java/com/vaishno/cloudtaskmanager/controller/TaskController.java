@@ -1,0 +1,29 @@
+package com.vaishno.cloudtaskmanager.controller;
+
+import com.vaishno.cloudtaskmanager.model.Task;
+import com.vaishno.cloudtaskmanager.service.TaskService;
+import org.springframework.web.bind.annotation.*;
+
+import java.io.IOException;
+import java.util.List;
+
+@RestController
+@RequestMapping("/tasks")
+public class TaskController {
+
+    private final TaskService taskService;
+
+    public TaskController(TaskService taskService) {
+        this.taskService = taskService;
+    }
+
+    @PostMapping
+    public Task addTask(@RequestBody Task task) {
+        return taskService.addTask(task);
+    }
+
+    @GetMapping
+    public List<Task> getAllTasks() throws IOException {
+        return taskService.getAllTasks();
+    }
+}
