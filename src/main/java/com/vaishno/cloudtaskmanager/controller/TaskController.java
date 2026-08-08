@@ -26,14 +26,22 @@ public class TaskController {
     public List<Task> getAllTasks() throws IOException {
         return taskService.getAllTasks();
     }
+
+    @GetMapping("/search")
+    public List<Task> searchTasks(@RequestParam String query) throws IOException {
+        return taskService.searchTasks(query);
+    }
+
     @DeleteMapping("/{id}")
     public void deleteTask(@PathVariable String id) throws IOException {
         taskService.deleteTask(id);
     }
+
     @PutMapping("/{id}")
     public Task updateTask(@PathVariable String id) throws IOException {
         return taskService.updateTask(id);
     }
+
     @PutMapping("/edit/{id}")
     public Task editTask(@PathVariable String id,
                          @RequestBody Task task) throws IOException {

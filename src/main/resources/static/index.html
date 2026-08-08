@@ -2,78 +2,67 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>TaskVault</title>
-
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
-
 <body>
+<header>
+    <h1>TaskVault</h1>
+    <p>Organize your work in one place.</p>
+</header>
 
-<div class="container">
+<section class="stats">
+    <div class="card">
+        <h2 id="totalTasks">0</h2>
+        <span>Total</span>
+    </div>
 
-    <header>
+    <div class="card">
+        <h2 id="completedTasks">0</h2>
+        <span>Completed</span>
+    </div>
 
-        <h1>TaskVault</h1>
+    <div class="card">
+        <h2 id="pendingTasks">0</h2>
+        <span>Pending</span>
+    </div>
+</section>
 
-        <p>Organize your work in one place.</p>
+<section class="search-section">
+    <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Search by title or description..."
+            onkeyup="searchTasks()">
 
-    </header>
+</section>
 
+<section class="form">
+    <input
+            id="title"
+            type="text"
+            placeholder="Task Title">
+    <textarea
+            id="description"
+            placeholder="Task Description"></textarea>
 
-    <section class="stats">
+    <button onclick="addTask()">
+        + Add Task
 
-        <div class="card">
-            <h2 id="totalTasks">0</h2>
-            <span>Total</span>
-        </div>
+    </button>
+</section>
 
-        <div class="card">
-            <h2 id="completedTasks">0</h2>
-            <span>Completed</span>
-        </div>
-
-        <div class="card">
-            <h2 id="pendingTasks">0</h2>
-            <span>Pending</span>
-        </div>
-
-    </section>
-
-
-    <section class="form">
-
-        <input
-                id="title"
-                type="text"
-                placeholder="Task Title">
-
-        <textarea
-                id="description"
-                placeholder="Task Description"></textarea>
-
-        <button onclick="addTask()">
-
-            + Add Task
-
-        </button>
-
-    </section>
-
-
-    <section>
-
-        <h3>Your Tasks</h3>
-
-        <div id="taskList"></div>
-
-    </section>
-
-</div>
+<section class="tasks-section">
+    <h3>Your Tasks</h3>
+    <div id="taskList"></div>
+</section>
 
 <script src="script.js"></script>
-
 </body>
 </html>
